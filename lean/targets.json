@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221837-8E82-WuA254074DigitRangeSquareNotMultipleOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a positive integer whose decimal expansion and whose square's decimal expansion each have smallest digit $5$ and largest digit $9$. Prove that $5 \\nmid k$. Equivalently, no term of OEIS A254074 is a multiple of five.",
+          "title": "Wu’s conjecture on multiples of five in OEIS A254074",
+          "value": "Establishes a universal divisibility restriction for positive integers whose decimal digit extrema, both before and after squaring, are five and nine. It settles Wu’s explicit conjecture for this sequence."
+        },
+        "zh": {
+          "statement": "设 $k$ 为正整数，且 $k$ 和 $k^2$ 的十进制展开各自的最小数位均为 $5$、最大数位均为 $9$。证明 $5\\nmid k$。等价地，OEIS A254074 中没有五的倍数。",
+          "title": "Wu 关于 OEIS A254074 中不存在五的倍数的猜想",
+          "value": "确立一条对正整数普遍成立的整除性限制，适用于自身及其平方的十进制最小数位为五且最大数位为九的整数，从而解决 Wu 对该序列明确提出的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A254074, COMMENTS, Chai Wah Wu, September 10, 2017, conjecture sentence.",
+        "path": "README.md",
+        "prior_credit": "Felix Fröhlich submitted the sequence on May 3, 2015. Chai Wah Wu proposed the divisibility conjecture on September 10, 2017. The Trureturing blueprint Digit Extrema Five and Nine Exclude Multiples of Five records a proof in Theorem 1.2.",
+        "revision": "9044658a432593cb5bed6b062cbb327df01c13a3",
+        "sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a"
+      },
+      "state": "preparing",
+      "target_digest": "0f8c8fc89c9d1a78718a7b432bfcca7ca7af633e5dea020c6065e0159763827d"
+    }
+  }
 }
