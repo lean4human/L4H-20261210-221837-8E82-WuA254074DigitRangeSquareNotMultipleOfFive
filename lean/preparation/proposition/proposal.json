@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a positive integer whose decimal expansion and whose square's decimal expansion each have smallest digit $5$ and largest digit $9$.",
+      "id": "positive-natural-domain",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k\\in\\mathbb{N}$, $k>0$. Use ordinary base-ten expansions without leading zeros. Every digit of each of $k$ and $k^2$ lies in the set $\\{5,6,7,8,9\\}$, and both $5$ and $9$ occur in each expansion.",
+      "id": "integer-digit-extrema",
+      "lean_fragment": "((Nat.digits 10 k).min? = some 5 ∧ (Nat.digits 10 k).max? = some 9)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k$ be a positive integer whose decimal expansion and whose square's decimal expansion each have smallest digit $5$ and largest digit $9$.",
+      "id": "square-digit-extrema",
+      "lean_fragment": "((Nat.digits 10 (k ^ 2)).min? = some 5 ∧ (Nat.digits 10 (k ^ 2)).max? = some 9)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $5 \\nmid k$. Equivalently, no term of OEIS A254074 is a multiple of five.",
+      "id": "nondivisibility",
+      "lean_fragment": "¬ (5 ∣ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9044658a432593cb5bed6b062cbb327df01c13a3",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Wu’s conjecture as a universal implication. Each expansion attains both extrema, and every positive integer satisfying these conditions must be indivisible by five.",
+      "credit": "Felix Fröhlich submitted the sequence on May 3, 2015. Chai Wah Wu stated the conjecture on September 10, 2017. Trureturing records the subsequent complete formal proof in Theorem 1.2 of Digit Extrema Five and Nine Exclude Multiples of Five.",
+      "motivation": "OEIS A254074 collects positive integers whose decimal digits, both before and after squaring, attain the same minimum of five and maximum of nine. Wu conjectured a divisibility restriction on every term.",
+      "statement": "Let $k$ be a positive integer whose decimal expansion and whose square's decimal expansion each have smallest digit $5$ and largest digit $9$. Prove that $5 \\nmid k$. Equivalently, no term of OEIS A254074 is a multiple of five.",
+      "title": "Wu’s conjecture on multiples of five in OEIS A254074"
+    },
+    "zh": {
+      "contribution": "本命题将 Wu 的猜想形式化为全称蕴含。原数与平方的数位列表各自都取得五和九这两个极值，满足这些条件的每个正整数均不能被五整除。",
+      "credit": "Felix Fröhlich 于二〇一五年五月三日提交此序列。Chai Wah Wu 于二〇一七年九月十日提出猜想。Trureturing 在《最小数位五和最大数位九排除五的倍数》的定理一点二中登记了后续完整的形式化证明。",
+      "motivation": "在线整数序列百科全书的 A254074 条目收集自身及其平方的十进制最小数位均为五、最大数位均为九的正整数。Chai Wah Wu 猜想该序列的每一项都满足一项整除性限制。",
+      "statement": "设 $k$ 为正整数，且 $k$ 和 $k^2$ 的十进制展开各自的最小数位均为 $5$、最大数位均为 $9$。证明 $5\\nmid k$。等价地，OEIS A254074 中没有五的倍数。",
+      "title": "Wu 关于 OEIS A254074 中不存在五的倍数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221837-8E82-WuA254074DigitRangeSquareNotMultipleOfFive",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded explicitly and its ordinary expansion could not attain the required extrema. A single-digit expansion cannot attain two distinct extrema. The condition applies at every permitted length without a bound.",
+    "correspondence": {
+      "conclusion": "Under these hypotheses the natural number is indivisible by five, which is precisely the original sequence-wide conjecture.",
+      "correspondence": "The frozen target unfolds the two occurrences of DigitRangeFiveNine in the fixed Trureturing statement. Its order of universal quantification, positivity, digit hypotheses and nondivisibility is identical.",
+      "definitions": "Ordinary base-ten digits form finite lists. Requiring their optional minimum and maximum to equal some five and some nine means all digits are between five and nine inclusive and both endpoints occur in each list.",
+      "hypotheses": "The same arbitrary positive natural number supplies both its own decimal digit list and the list for its square. The minimum and maximum requirements apply separately to both lists.",
+      "reviewer": "site-review--NoS44rAWc9S7jirnSO1OgJH2VVHZot8oD2QJWTe8Io",
+      "scope": "Wu’s explicit conjecture is the last sentence of the COMMENTS entry. The preceding first-digit and last-digit observations introduce no separately posed open question in the source. The Blueprint proves the explicit conjecture.",
+      "source_statement": "The NAME field of OEIS A254074 specifies the two decimal expansions. Wu’s COMMENTS entry dated September 10, 2017 expressly conjectures that no term is a multiple of five."
+    },
+    "dependencies": "The frozen statement imports Mathlib.Data.Nat.Digits.Lemmas and uses the standard natural-number digits, optional list extrema and divisibility. The separate proof cites the fixed Trureturing result after unfolding its digit predicate.",
+    "domains": "The integers are positive naturals and the number base is ten throughout. Mathlib represents the usual digits in reverse positional order, which preserves their minimum and maximum.",
+    "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+    "preparer": "site-publication-9044658a432593cb5bed6b062cbb327df01c13a3",
+    "reviewer": "site-review--NoS44rAWc9S7jirnSO1OgJH2VVHZot8oD2QJWTe8Io",
+    "source_sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a",
+    "target_digest": "0f8c8fc89c9d1a78718a7b432bfcca7ca7af633e5dea020c6065e0159763827d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A254074, COMMENTS, Chai Wah Wu, September 10, 2017, conjecture sentence.",
+    "path": "README.md",
+    "prior_credit": "Felix Fröhlich submitted the sequence on May 3, 2015. Chai Wah Wu proposed the divisibility conjecture on September 10, 2017. The Trureturing blueprint Digit Extrema Five and Nine Exclude Multiples of Five records a proof in Theorem 1.2.",
+    "revision": "9044658a432593cb5bed6b062cbb327df01c13a3",
+    "sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a"
+  },
+  "source_digest": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a",
+  "sources": {
+    "README.md": {
+      "sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ((Nat.digits 10 k).min? = some 5 ∧ (Nat.digits 10 k).max? = some 9) →\n    ((Nat.digits 10 (k ^ 2)).min? = some 5 ∧ (Nat.digits 10 (k ^ 2)).max? = some 9) →\n    ¬ (5 ∣ k)\n",
+    "state": "preparing",
+    "target_digest": "0f8c8fc89c9d1a78718a7b432bfcca7ca7af633e5dea020c6065e0159763827d"
+  },
+  "target_id": "proposition"
+}
