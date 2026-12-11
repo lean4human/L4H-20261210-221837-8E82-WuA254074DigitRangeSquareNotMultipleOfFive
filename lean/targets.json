@@ -24,6 +24,30 @@
           "value": "确立一条对正整数普遍成立的整除性限制，适用于自身及其平方的十进制最小数位为五且最大数位为九的整数，从而解决 Wu 对该序列明确提出的猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded explicitly and its ordinary expansion could not attain the required extrema. A single-digit expansion cannot attain two distinct extrema. The condition applies at every permitted length without a bound.",
+        "correspondence": {
+          "conclusion": "Under these hypotheses the natural number is indivisible by five, which is precisely the original sequence-wide conjecture.",
+          "correspondence": "The frozen target unfolds the two occurrences of DigitRangeFiveNine in the fixed Trureturing statement. Its order of universal quantification, positivity, digit hypotheses and nondivisibility is identical.",
+          "definitions": "Ordinary base-ten digits form finite lists. Requiring their optional minimum and maximum to equal some five and some nine means all digits are between five and nine inclusive and both endpoints occur in each list.",
+          "hypotheses": "The same arbitrary positive natural number supplies both its own decimal digit list and the list for its square. The minimum and maximum requirements apply separately to both lists.",
+          "reviewer": "site-review--NoS44rAWc9S7jirnSO1OgJH2VVHZot8oD2QJWTe8Io",
+          "scope": "Wu’s explicit conjecture is the last sentence of the COMMENTS entry. The preceding first-digit and last-digit observations introduce no separately posed open question in the source. The Blueprint proves the explicit conjecture.",
+          "source_statement": "The NAME field of OEIS A254074 specifies the two decimal expansions. Wu’s COMMENTS entry dated September 10, 2017 expressly conjectures that no term is a multiple of five."
+        },
+        "dependencies": "The frozen statement imports Mathlib.Data.Nat.Digits.Lemmas and uses the standard natural-number digits, optional list extrema and divisibility. The separate proof cites the fixed Trureturing result after unfolding its digit predicate.",
+        "domains": "The integers are positive naturals and the number base is ten throughout. Mathlib represents the usual digits in reverse positional order, which preserves their minimum and maximum.",
+        "evidence": {
+          "audit_sha256": "bf67bf43b55609a36bbcae09f9fd406b277a858d0647fcfec50ea6a611dbd9c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71c487557b6b12b0e0be1f8a66ab0b488b9e480507e85a0980d709d6e02f53c2"
+        },
+        "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+        "preparer": "site-publication-9044658a432593cb5bed6b062cbb327df01c13a3",
+        "reviewer": "site-review--NoS44rAWc9S7jirnSO1OgJH2VVHZot8oD2QJWTe8Io",
+        "source_sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a",
+        "target_digest": "0f8c8fc89c9d1a78718a7b432bfcca7ca7af633e5dea020c6065e0159763827d"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "9044658a432593cb5bed6b062cbb327df01c13a3",
         "sha256": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f8c8fc89c9d1a78718a7b432bfcca7ca7af633e5dea020c6065e0159763827d"
     }
   }

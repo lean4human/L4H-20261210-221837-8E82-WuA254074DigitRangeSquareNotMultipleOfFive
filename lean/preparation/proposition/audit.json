@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero has no qualifying expansion with minimum five and maximum nine. The explicit positive condition agrees with the source and includes all possible terms.",
+      "clause": "positive-natural-domain",
+      "conclusion": "For every number in this domain satisfying both digit conditions, the conclusion is that five does not divide the number.",
+      "definitions": "The ordinary decimal expansions in the source determine nonnegative integers with the specified nonzero digits and hence positive naturals.",
+      "dependencies": "Natural numbers and strict order are standard Mathlib objects. The digit-specific import provides the lists used in the following hypotheses.",
+      "hypotheses": "The strict positivity condition faithfully states the domain of the sequence. The two required extrema hypotheses remain in the subsequent implications.",
+      "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+      "quantifiers": "Every positive natural number is quantified once, and the square and the conclusion refer to that same bound variable.",
+      "scope_and_credit": "The sequence definition is due to Felix Fröhlich and the universal nondivisibility conjecture to Chai Wah Wu in the dated OEIS comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement excludes empty lists, single-digit expansions and any expansion missing either endpoint, including expansions whose digits merely lie within the interval.",
+      "clause": "integer-digit-extrema",
+      "conclusion": "With the square condition also satisfied, the target concludes nondivisibility by five for the original number.",
+      "definitions": "The optional minimum equals some five and the optional maximum equals some nine. These equalities jointly require a nonempty list, bounds on every entry and actual occurrence of both endpoints.",
+      "dependencies": "Nat.digits with base ten produces the decimal digits. Its least-significant-first order leaves both list extrema unchanged.",
+      "hypotheses": "The original number itself has minimum digit five and maximum digit nine in its ordinary base-ten expansion. The second implication retains the independent condition on its square.",
+      "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+      "quantifiers": "The first digit condition concerns the same universally quantified positive natural number in the NAME definition and Wu’s conjecture.",
+      "scope_and_credit": "This condition reproduces the first expansion in Fröhlich’s NAME field, used by Wu when quantifying over terms of A254074.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square is positive and its expansion must contain at least two distinct digits. The target places no upper bound on the number of digits.",
+      "clause": "square-digit-extrema",
+      "conclusion": "The divisibility restriction concerns the original number under the two simultaneous digit requirements, as stated by Wu.",
+      "definitions": "Natural squaring uses exponent two. The optional minimum and maximum of the square’s base-ten digit list express the original definition of its digit extrema.",
+      "dependencies": "Natural exponentiation and the same base-ten Mathlib digit-list operations used for the original number suffice to express the second condition.",
+      "hypotheses": "The square separately has smallest digit five and largest digit nine. Both endpoints must occur in its own expansion as in the source.",
+      "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+      "quantifiers": "The square is taken of the very same universally quantified positive natural number, with no additional independent variable or exponent.",
+      "scope_and_credit": "The square condition comes from Fröhlich’s sequence definition. The fixed Blueprint Definition 1.1 and Theorem 1.2 apply both copies of that predicate exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication applies to all qualifying numbers, including any hypothetical qualifying multiple of five. No finite cutoff or restriction on residue classes is introduced.",
+      "clause": "nondivisibility",
+      "conclusion": "The frozen proposition affirms Wu’s explicit conjecture that no term is a multiple of five. The recorded upstream result proves that direction.",
+      "definitions": "The conclusion is the negation of natural divisibility of the original integer by five, equivalent to having a nonzero remainder modulo five.",
+      "dependencies": "Natural divisibility and logical negation provide the statement. The fixed upstream result has complete matching hypotheses and the identical negated divisibility conclusion.",
+      "hypotheses": "Both digit-extrema hypotheses and positivity appear before the conclusion, thereby quantifying over exactly the sequence terms identified in NAME.",
+      "nonvacuity": "The source lists 759576, whose square is 576955699776. Each decimal expansion has minimum five and maximum nine, and the number leaves remainder one upon division by five.",
+      "quantifiers": "Wu’s phrase no term covers every positive natural number meeting the full sequence definition, including every possible digit length.",
+      "scope_and_credit": "The explicit conjecture was proposed by Chai Wah Wu on September 10, 2017. Trureturing’s later fixed theorem supplies the complete proof, with the OEIS source credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71c487557b6b12b0e0be1f8a66ab0b488b9e480507e85a0980d709d6e02f53c2",
+  "repository": "lean4human/L4H-20261210-221837-8E82-WuA254074DigitRangeSquareNotMultipleOfFive",
+  "reviewer_operation": "site-review--NoS44rAWc9S7jirnSO1OgJH2VVHZot8oD2QJWTe8Io",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original OEIS NAME and Wu’s dated COMMENTS conjecture are fully represented by the positive natural domain, the separate minimum and maximum conditions on the number and on its square, and the universal assertion of nondivisibility by five. Both endpoints must actually occur in each expansion. The earlier sentence in the comment is a pair of digit observations, with the explicit conjecture supplied in its final sentence. The frozen README and both translations preserve the full conjecture, and the fixed Blueprint Definition 1.1 and Theorem 1.2 establish this exact implication.",
+  "source_digest": "11d15fcfd82d5c1e10b74cceac0fd2c479bedeb4dcab8796c4e64420ceed9b0a",
+  "target_id": "proposition"
+}
